@@ -1,0 +1,3287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voyage | Travel More, Live Better</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #172c40;
+            --teal: #247e80;
+            --mint: #e8f4ef;
+            --cream: #faf8f2;
+            --gold: #d4a75e;
+            --text: #263b4a;
+            --muted: #71818a;
+            --white: #fff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column
+        }
+
+        main {
+            flex: 1
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer;
+            border: 0
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 6%;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 500;
+            box-shadow: 0 3px 15px #172c4010;
+            gap: 15px
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            color: var(--teal);
+            font-weight: 800;
+            background: none;
+            padding: 0
+        }
+
+        .logo span {
+            color: var(--gold)
+        }
+
+        .navlinks {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .navlinks button {
+            background: none;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 8px;
+            border-radius: 8px
+        }
+
+        .navlinks button:hover,
+        .navlinks button.active {
+            color: var(--teal);
+            background: var(--mint)
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-wrap: wrap
+        }
+
+        .menu-btn {
+            display: none;
+            background: var(--teal);
+            color: white;
+            padding: 9px 12px;
+            border-radius: 8px
+        }
+
+        .primary-btn {
+            padding: 13px 23px;
+            background: var(--gold);
+            color: var(--navy);
+            border-radius: 30px;
+            font-weight: 700;
+            transition: .3s
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px);
+            background: #edc47f
+        }
+
+        .secondary-btn {
+            padding: 11px 19px;
+            border: 1px solid var(--teal);
+            border-radius: 25px;
+            background: white;
+            color: var(--teal);
+            font-weight: 700
+        }
+
+        .small-btn {
+            padding: 10px 16px;
+            background: var(--teal);
+            color: white;
+            border-radius: 22px;
+            font-weight: 700;
+            font-size: 13px
+        }
+
+        .wishlist-btn {
+            padding: 9px 13px;
+            border-radius: 22px;
+            font-weight: 700;
+            font-size: 13px;
+            background: #f3f6f5;
+            color: var(--navy);
+            border: 1px solid #d5e0dc;
+            transition: .2s
+        }
+
+        .wishlist-btn:hover {
+            border-color: var(--gold);
+            background: #fff9ee
+        }
+
+        .wishlist-btn.saved {
+            background: #fff3d9;
+            color: #8f5c00;
+            border-color: var(--gold)
+        }
+
+        .danger-btn {
+            padding: 8px 14px;
+            background: #fdecec;
+            color: #a33c3c;
+            border-radius: 18px;
+            font-weight: 700;
+            font-size: 12px
+        }
+
+        .page-view {
+            display: none;
+            animation: fadeIn .2s ease
+        }
+
+        .page-view.active {
+            display: block
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: .4
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+        .page-topbar {
+            max-width: 1100px;
+            margin: 0 auto 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .hero {
+            min-height: 570px;
+            display: flex;
+            align-items: center;
+            padding: 75px 8%;
+            color: white;
+            background: linear-gradient(90deg, rgba(12, 34, 48, .85), rgba(12, 34, 48, .22)),
+                url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1800&q=85') center/cover
+        }
+
+        .hero-content {
+            max-width: 650px
+        }
+
+        .eyebrow {
+            color: #f0c982;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 18px
+        }
+
+        .hero h1 {
+            font-size: clamp(43px, 7vw, 76px);
+            line-height: 1.1;
+            margin-bottom: 22px
+        }
+
+        .hero h1 span {
+            color: #f0c982
+        }
+
+        .hero p {
+            line-height: 1.8;
+            max-width: 520px;
+            color: #f1f4f3;
+            margin-bottom: 30px
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .section {
+            padding: 65px 8%
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px
+        }
+
+        .section-heading small {
+            color: var(--teal);
+            font-weight: 800;
+            letter-spacing: 2px
+        }
+
+        .section-heading h2 {
+            font-size: 38px;
+            margin: 10px 0;
+            color: var(--navy)
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            line-height: 1.7
+        }
+
+        .destination-grid,
+        .place-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+            gap: 22px
+        }
+
+        .destination-card {
+            background: white;
+            border-radius: 17px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px #172c4010;
+            transition: .3s;
+            display: flex;
+            flex-direction: column
+        }
+
+        .destination-card:hover {
+            transform: translateY(-6px)
+        }
+
+        .card-img-wrap {
+            position: relative
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block
+        }
+
+        .card-heart-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--navy);
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+            transition: .2s
+        }
+
+        .card-heart-btn:hover {
+            transform: scale(1.06)
+        }
+
+        .card-heart-btn.saved {
+            background: #fff3d9;
+            color: #c93838
+        }
+
+        .destination-info {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            flex: 1
+        }
+
+        .category-pill {
+            display: inline-block;
+            background: var(--mint);
+            color: var(--teal);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 12px;
+            width: fit-content;
+            margin-bottom: 8px
+        }
+
+        .destination-info h3 {
+            font-size: 22px;
+            margin-bottom: 4px;
+            color: var(--navy)
+        }
+
+        .destination-info p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 12px
+        }
+
+        .card-meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+            font-size: 13px
+        }
+
+        .rating-inline {
+            font-weight: 700;
+            color: #8f6108
+        }
+
+        .rating-inline span.star {
+            color: #e0a32e
+        }
+
+        .budget-inline {
+            color: var(--navy);
+            font-weight: 700
+        }
+
+        .destination-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: auto
+        }
+
+        .view-details-btn {
+            width: 100%;
+            padding: 11px 16px;
+            border-radius: 10px;
+            background: #235789;
+            color: white;
+            font-weight: 700;
+            font-size: 13px;
+            transition: .2s
+        }
+
+        .view-details-btn:hover {
+            background: #1b446b
+        }
+
+        /* DESTINATION DETAILS MODAL */
+        .detail-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 25, 38, 0.72);
+            z-index: 1800;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-y: auto
+        }
+
+        .detail-modal-overlay.show {
+            display: flex
+        }
+
+        .detail-modal-card {
+            background: white;
+            color: var(--text);
+            width: 100%;
+            max-width: 620px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 14px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+            position: relative
+        }
+
+        .detail-close-btn {
+            position: sticky;
+            top: 12px;
+            float: right;
+            margin: 12px 12px -44px 0;
+            z-index: 10;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(23, 44, 64, 0.85);
+            color: white;
+            font-size: 20px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .detail-hero-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block
+        }
+
+        .detail-body {
+            padding: 22px 24px 26px
+        }
+
+        .detail-summary {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text);
+            margin-bottom: 14px
+        }
+
+        .detail-cat-rating {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-size: 14px;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #edf1ef
+        }
+
+        .detail-info-block {
+            margin-bottom: 16px
+        }
+
+        .detail-info-title {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 3px;
+            display: flex;
+            align-items: center;
+            gap: 6px
+        }
+
+        .detail-info-sub {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.5
+        }
+
+        .detail-budget-line {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--navy);
+            margin: 18px 0 16px
+        }
+
+        .detail-budget-line span {
+            color: #1b6ca8
+        }
+
+        .detail-modal-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .modal-plan-btn {
+            padding: 11px 20px;
+            border-radius: 8px;
+            background: #235789;
+            color: white;
+            font-weight: 700;
+            font-size: 14px
+        }
+
+        .modal-plan-btn:hover {
+            background: #1b446b
+        }
+
+        .modal-wishlist-btn {
+            padding: 11px 18px;
+            border-radius: 8px;
+            background: white;
+            color: var(--navy);
+            border: 1px solid #cbd5e1;
+            font-weight: 700;
+            font-size: 14px
+        }
+
+        .modal-wishlist-btn:hover {
+            background: #f8fafc
+        }
+
+        .modal-wishlist-btn.saved {
+            background: #fff3d9;
+            border-color: var(--gold);
+            color: #8f5c00
+        }
+
+        #places {
+            background: var(--mint)
+        }
+
+        .tools {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 25px
+        }
+
+        .tools input,
+        .tools select,
+        .field input,
+        .field select,
+        .field textarea,
+        .converter input,
+        .converter select,
+        .panel input,
+        .panel select,
+        .panel textarea {
+            padding: 13px 15px;
+            border: 1px solid #d8e2df;
+            border-radius: 9px;
+            background: white;
+            outline: none;
+            width: 100%
+        }
+
+        .tools input,
+        .tools select {
+            width: auto;
+            min-width: 190px
+        }
+
+        .place-card {
+            background: white;
+            border-radius: 14px;
+            padding: 19px;
+            box-shadow: 0 4px 14px #172c400d;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between
+        }
+
+        .place-card h3 {
+            font-size: 20px;
+            margin-bottom: 8px
+        }
+
+        .place-card p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+            margin: 10px 0
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e8f4ef;
+            color: var(--teal);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-bottom: 10px;
+            width: fit-content
+        }
+
+        .planner-area {
+            background: var(--navy);
+            color: white
+        }
+
+        .planner-area .section-heading h2 {
+            color: white
+        }
+
+        .planner-area .section-heading p {
+            color: #c8d4da
+        }
+
+        .planner {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            color: var(--text);
+            padding: 30px;
+            border-radius: 17px
+        }
+
+        .planner-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 20px
+        }
+
+        .field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 9px
+        }
+
+        .field small.field-hint {
+            display: block;
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 5px
+        }
+
+        .planner-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 25px
+        }
+
+        .planner .primary-btn {
+            margin: 0;
+            background: var(--teal);
+            color: white
+        }
+
+        .budget-suggestions-box {
+            margin-top: 22px;
+            padding: 18px;
+            border-radius: 13px;
+            background: var(--cream);
+            border: 1px solid #dfeae5
+        }
+
+        .budget-suggestions-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px
+        }
+
+        .budget-suggestions-head h3 {
+            font-size: 20px;
+            color: var(--navy)
+        }
+
+        .budget-match-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px
+        }
+
+        .budget-match-card {
+            background: white;
+            border: 1px solid #e1ebe7;
+            border-radius: 11px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px
+        }
+
+        .budget-match-card.selected-dest {
+            border-color: var(--teal);
+            box-shadow: 0 0 0 2px #247e8026
+        }
+
+        .budget-match-card h4 {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--navy)
+        }
+
+        .budget-match-meta {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.5
+        }
+
+        .budget-match-cost {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--teal)
+        }
+
+        .status {
+            text-align: center;
+            font-size: 13px;
+            color: var(--muted);
+            margin: 14px 0
+        }
+
+        #itinerary {
+            max-width: 1000px;
+            margin: 35px auto 0
+        }
+
+        .weather-box {
+            background: white;
+            color: var(--text);
+            padding: 24px;
+            border-radius: 14px;
+            margin-bottom: 22px
+        }
+
+        .weather-box h3 {
+            color: var(--teal);
+            margin-bottom: 12px
+        }
+
+        .weather-summary {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 16px
+        }
+
+        .weather-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+            gap: 14px
+        }
+
+        .weather-day {
+            background: var(--cream);
+            border: 1px solid #e4ece8;
+            border-radius: 12px;
+            padding: 14px
+        }
+
+        .weather-day strong {
+            display: block;
+            color: var(--navy);
+            font-size: 14px;
+            margin-bottom: 4px
+        }
+
+        .weather-cond {
+            font-size: 13px;
+            color: var(--teal);
+            font-weight: 700;
+            margin-bottom: 6px
+        }
+
+        .weather-meta {
+            font-size: 12px;
+            color: var(--text);
+            line-height: 1.55
+        }
+
+        .day-card {
+            background: white;
+            color: var(--text);
+            padding: 23px;
+            border-radius: 13px;
+            margin-bottom: 16px;
+            border-left: 5px solid var(--gold)
+        }
+
+        .day-card h3 {
+            color: var(--teal);
+            margin-bottom: 14px
+        }
+
+        .day-card li {
+            margin: 12px 0 12px 20px;
+            line-height: 1.6
+        }
+
+        .day-card small {
+            color: var(--muted)
+        }
+
+        .budget {
+            background: #f0f7f4;
+            color: var(--text);
+            padding: 24px;
+            border-radius: 13px;
+            margin-top: 18px
+        }
+
+        .budget h3 {
+            margin-bottom: 15px
+        }
+
+        .budget-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid #dce9e3
+        }
+
+        .budget-total {
+            font-size: 23px;
+            color: var(--teal);
+            font-weight: 800;
+            margin-top: 17px
+        }
+
+        .converter-area {
+            background: #f1eee5
+        }
+
+        .converter {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 17px;
+            box-shadow: 0 8px 25px #172c4010
+        }
+
+        .converter-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0
+        }
+
+        .convert-result {
+            background: var(--mint);
+            text-align: center;
+            padding: 22px;
+            border-radius: 12px;
+            margin-top: 20px
+        }
+
+        .convert-result h2 {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--teal);
+            font-size: 27px;
+            margin-top: 8px;
+            overflow-wrap: anywhere
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            max-width: 1100px;
+            margin: auto
+        }
+
+        .panel {
+            background: white;
+            padding: 26px;
+            border-radius: 17px;
+            box-shadow: 0 5px 20px #172c4010
+        }
+
+        .panel h3 {
+            font-size: 22px;
+            color: var(--navy);
+            margin-bottom: 14px
+        }
+
+        .panel p.hint {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 16px
+        }
+
+        .stack-gap>*+* {
+            margin-top: 14px
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 11px 13px;
+            background: var(--cream);
+            border-radius: 10px;
+            border: 1px solid #e6ece8
+        }
+
+        .checklist-item label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            cursor: pointer;
+            flex: 1
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--teal)
+        }
+
+        .checked-text {
+            text-decoration: line-through;
+            color: var(--muted)
+        }
+
+        .journal-entry {
+            padding: 16px;
+            border-radius: 12px;
+            background: var(--cream);
+            border-left: 4px solid var(--teal);
+            margin-top: 14px
+        }
+
+        .journal-entry-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 6px
+        }
+
+        .journal-entry-head strong {
+            color: var(--navy);
+            font-size: 16px
+        }
+
+        .journal-entry small {
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        .journal-entry p {
+            font-size: 14px;
+            line-height: 1.65;
+            color: var(--text);
+            margin-top: 8px;
+            white-space: pre-line
+        }
+
+        .photo-preview-grid,
+        .journal-photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+            gap: 10px;
+            margin-top: 10px
+        }
+
+        .photo-thumb {
+            position: relative;
+            border-radius: 9px;
+            overflow: hidden;
+            border: 1px solid #dce5e1;
+            background: white;
+            aspect-ratio: 4/3
+        }
+
+        .photo-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block
+        }
+
+        .remove-thumb-btn {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            background: rgba(17, 37, 54, .82);
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            font-size: 13px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .safety-area {
+            background: var(--mint)
+        }
+
+        .safety-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto 28px
+        }
+
+        .safety-card {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            box-shadow: 0 4px 14px #172c400d
+        }
+
+        .safety-card h3 {
+            font-size: 20px;
+            color: var(--teal);
+            margin-bottom: 10px
+        }
+
+        .safety-card ul {
+            padding-left: 18px
+        }
+
+        .safety-card li {
+            font-size: 13px;
+            color: var(--text);
+            line-height: 1.65;
+            margin: 7px 0
+        }
+
+        .emergency-box {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 24px;
+            border-radius: 15px;
+            border-left: 5px solid #c94a4a;
+            box-shadow: 0 4px 14px #172c400d
+        }
+
+        .emergency-box h3 {
+            color: #a33c3c;
+            margin-bottom: 10px
+        }
+
+        .emergency-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px
+        }
+
+        .emergency-pill {
+            background: #fff3f2;
+            color: #8f2d2d;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700
+        }
+
+        footer {
+            background: #112536;
+            color: white;
+            text-align: center;
+            padding: 35px 15px
+        }
+
+        footer p {
+            font-size: 13px;
+            color: #c8d4da;
+            line-height: 1.9
+        }
+
+        /* AUTHENTICATION */
+        .auth-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #0b1e30cc;
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px
+        }
+
+        .auth-box {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 420px;
+            position: relative;
+            text-align: center
+        }
+
+        .auth-box h2 {
+            color: var(--teal);
+            margin-bottom: 9px
+        }
+
+        .auth-box p {
+            color: var(--muted);
+            font-size: 13px;
+            margin: 12px 0
+        }
+
+        .auth-box input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            margin: 8px 0
+        }
+
+        .password-wrap {
+            position: relative;
+            display: flex;
+            align-items: center
+        }
+
+        .password-wrap input {
+            padding-right: 68px
+        }
+
+        .toggle-pass-btn {
+            position: absolute;
+            right: 10px;
+            background: #eef4f3;
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: 6px
+        }
+
+        .auth-box form button[type="submit"] {
+            width: 100%;
+            margin-top: 14px;
+            background: var(--teal);
+            color: white
+        }
+
+        .close-auth {
+            position: absolute;
+            right: 16px;
+            top: 10px;
+            background: none;
+            font-size: 28px;
+            color: var(--muted)
+        }
+
+        .auth-switch button {
+            background: none;
+            color: var(--teal);
+            font-weight: 800
+        }
+
+        #authMessage {
+            color: #b33;
+            font-size: 13px;
+            min-height: 18px
+        }
+
+        .user-label {
+            font-size: 12px;
+            color: var(--teal);
+            font-weight: 700
+        }
+
+        .error {
+            color: #a33c3c;
+            background: #fff0ee;
+            padding: 15px;
+            border-radius: 9px;
+            margin: 15px 0
+        }
+
+        @media(max-width:1080px) {
+            .menu-btn {
+                display: block
+            }
+
+            .navlinks {
+                display: none;
+                position: absolute;
+                top: 65px;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 20px;
+                flex-direction: column;
+                align-items: flex-start;
+                box-shadow: 0 8px 20px #172c4014
+            }
+
+            .navlinks.show {
+                display: flex
+            }
+        }
+
+        @media(max-width:850px) {
+            nav {
+                flex-wrap: wrap
+            }
+
+            .nav-actions {
+                margin-left: auto
+            }
+
+            .hero {
+                min-height: 500px
+            }
+
+            .section {
+                padding: 55px 6%
+            }
+
+            .section-heading h2 {
+                font-size: 31px
+            }
+        }
+
+        @media(max-width:550px) {
+            .converter-grid {
+                grid-template-columns: 1fr
+            }
+
+            .auth-box {
+                padding: 28px 20px
+            }
+
+            .detail-body {
+                padding: 18px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <button class="logo" type="button" onclick="openPage('home')">Voyage<span>.</span></button>
+
+        <button class="menu-btn" type="button" onclick="toggleMenu()">☰</button>
+
+        <div class="navlinks" id="navlinks">
+            <button type="button" data-page="home" onclick="openPage('home')">Home</button>
+            <button type="button" data-page="destinations" onclick="openPage('destinations')">Destinations</button>
+            <button type="button" data-page="wishlist" onclick="openPage('wishlist')">Wishlist (<span
+                    id="navWishlistCount">0</span>)</button>
+            <button type="button" data-page="places" onclick="openPage('places')">Explore</button>
+            <button type="button" data-page="planner" onclick="openPage('planner')">Trip Planner</button>
+            <button type="button" data-page="currency" onclick="openPage('currency')">Currency</button>
+            <button type="button" data-page="essentials" onclick="openPage('essentials')">Essentials</button>
+            <button type="button" data-page="journal" onclick="openPage('journal')">Journal</button>
+            <button type="button" data-page="safety" onclick="openPage('safety')">Safety</button>
+            <button type="button" data-page="profile" onclick="openPage('profile')">Profile</button>
+        </div>
+
+        <div class="nav-actions">
+            <span class="user-label" id="userLabel"></span>
+            <button class="small-btn" type="button" id="loginButton" onclick="openAuth('login')">Login</button>
+            <button class="primary-btn" type="button" id="registerButton"
+                onclick="openAuth('register')">Register</button>
+            <button class="small-btn" type="button" id="logoutButton" onclick="logout()"
+                style="display:none">Logout</button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- PAGE: HOME -->
+        <section class="page-view active" id="page-home">
+            <div class="hero">
+                <div class="hero-content">
+                    <div class="eyebrow">DISCOVER · EXPLORE · EXPERIENCE</div>
+                    <h1>Travel More,<br><span>Live Better.</span></h1>
+                    <p>Discover beautiful destinations, explore hidden gems, plan unforgettable journeys, log memories,
+                        and manage your essentials and budget — all in one place.</p>
+                    <div class="hero-buttons">
+                        <button class="primary-btn" type="button" onclick="openPage('destinations')">Start Exploring
+                            →</button>
+                        <button class="secondary-btn" type="button" onclick="openPage('planner')">Plan a Trip</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE: DESTINATIONS -->
+        <section class="section page-view" id="page-destinations">
+            <div class="page-topbar">
+                <button class="secondary-btn" type="button" onclick="openPage('home')">← Home</button>
+                <div style="display:flex;gap:10px;flex-wrap:wrap">
+                    <button class="wishlist-btn" type="button" onclick="openPage('wishlist')">
+                        ♥ View Wishlist (<span id="topWishlistCount">0</span>)
+                    </button>
+                    <button class="small-btn" type="button" onclick="openPage('places')">Explore Places →</button>
+                </div>
+            </div>
+            <div class="section-heading">
+                <small>YOUR NEXT ADVENTURE</small>
+                <h2>Explore the World</h2>
+                <p>Choose a destination, view full trip details, or save it to your wishlist.</p>
+            </div>
+            <div class="destination-grid" id="destinationGrid"></div>
+        </section>
+
+        <!-- PAGE: WISHLIST -->
+        <section class="section page-view" id="page-wishlist">
+            <div class="page-topbar">
+                <button class="secondary-btn" type="button" onclick="openPage('destinations')">← Destinations</button>
+                <button class="small-btn" type="button" onclick="openPage('planner')">Trip Planner →</button>
+            </div>
+            <div class="section-heading">
+                <small>SAVED FOR LATER</small>
+                <h2>My Wishlist</h2>
+                <p>Destinations and countries you have saved for upcoming trips.</p>
+            </div>
+            <div class="destination-grid" id="wishlistGrid"></div>
+        </section>
+
+        <!-- PAGE: EXPLORE PLACES -->
+        <section class="section page-view" id="page-places" style="background:var(--mint)">
+            <div class="page-topbar">
+                <button class="secondary-btn" type="button" onclick="openPage('destinations')">← Destinations</button>
+                <button class="small-btn" type="button" onclick="openPage('planner')">Trip Planner →</button>
+            </div>
+            <div class="section-heading">
+                <small>DISCOVER MORE</small>
+                <h2>Places Worth Exploring</h2>
+                <p>Find interesting attractions around your chosen destination.</p>
+            </div>
+
+            <div class="tools">
+                <select id="placeDestination" onchange="loadPlaces()"></select>
+                <input id="placeSearch" placeholder="Search attractions..." oninput="filterPlaces()">
+                <button class="small-btn" type="button" onclick="loadPlaces()">Find Places</button>
+            </div>
+
+            <div id="placesStatus" class="status">Choose a destination to discover places.</div>
+            <div class="place-grid" id="placeGrid"></div>
+        </section>
+
+        <!-- PAGE: TRIP PLANNER -->
+        <section class="section planner-area page-view" id="page-planner">
+            <div class="page-topbar">
+                <button class="secondary-btn" type="button" onclick="openPage('places')">← Places</button>
+                <button class="primary-btn" type="button" onclick="openPage('currency')">Currency Converter →</button>
+            </div>
+            <div class="section-heading">
+                <small>PLAN YOUR JOURNEY</small>
+                <h2>Your Smart Trip Planner</h2>
+                <p>Set any trip duration, enter an optional budget to discover matching destinations, check weather, and
+                    build a daily itinerary.</p>
+            </div>
+
+            <div class="planner">
+                <div class="planner-grid">
+                    <div class="field">
+                        <label for="tripDestination">Destination</label>
+                        <select id="tripDestination" onchange="renderBudgetSuggestions()"></select>
+                    </div>
+                    <div class="field">
+                        <label for="tripDays">Trip Duration (Days)</label>
+                        <input type="number" id="tripDays" min="1" max="30" value="3"
+                            oninput="renderBudgetSuggestions(); renderSmartReminders();">
+                        <small class="field-hint">Custom duration: 1 to 30 days</small>
+                    </div>
+                    <div class="field">
+                        <label for="travellers">Number of Travellers</label>
+                        <input type="number" id="travellers" min="1" max="20" value="1"
+                            oninput="renderBudgetSuggestions()">
+                    </div>
+                    <div class="field">
+                        <label for="travelStyle">Travel Style</label>
+                        <select id="travelStyle" onchange="renderBudgetSuggestions()">
+                            <option value="budget">Budget</option>
+                            <option value="standard" selected>Standard</option>
+                            <option value="premium">Premium</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="tripBudget">Your Total Budget (₹)</label>
+                        <input type="number" id="tripBudget" min="500" step="500" placeholder="e.g., 25000"
+                            oninput="renderBudgetSuggestions()">
+                        <small class="field-hint">Optional (min ₹500): suggest destinations fitting this budget</small>
+                    </div>
+                </div>
+
+                <div id="budgetSuggestions" class="budget-suggestions-box" style="display:none"></div>
+
+                <div class="planner-actions">
+                    <button class="primary-btn" type="button" onclick="generateTrip()">Generate My Trip ✨</button>
+                </div>
+                <div id="tripStatus" class="status"></div>
+            </div>
+
+            <div id="itinerary"></div>
+        </section>
+
+        <!-- PAGE: CURRENCY -->
+        <section class="section converter-area page-view" id="page-currency">
+            <div class="page-topbar">
+                <button class="secondary-btn" type="button" onclick="openPage('planner')">← Trip Planner</button>
+                <button class="small-btn" type="button" onclick="openPage('essentials')">Essentials →</button>
+            </div>
+            <div class="section-heading">
+                <small>TRAVEL SMARTER</small>
+                <h2>Currency Converter</h2>
+                <p>Check exchange rates automatically as you enter an amount or switch currencies.</p>
+            </div>
+
+            <div class="converter">
+                <div class="field">
+                    <label for="amount">Amount</label>
+                    <input type="number" id="amount" value="1000" min="0" step="any" oninput="convertCurrency()">
+                </div>
+
+                <div class="converter-grid">
+                    <div class="field">
+                        <label for="fromCurrency">From</label>
+                        <select id="fromCurrency" onchange="convertCurrency()"></select>
+                    </div>
+                    <div class="field">
+                        <label for="toCurrency">To</label>
+                        <select id="toCurrency" onchange="convertCurrency()"></select>
+                    </div>
+                </div>
+
+                <div class="convert-result">
+                    <p>Converted Amount</p>
+                    <h2 id="convertedAmount">--</h2>
+                    <p id="conversionDetails"></p>
+                </div>
+                <div class="status" id="currencyStatus">Loading exchange rates...</div>
+            </div>
+        </section>
+
+        <!-- PAGE: TRAVEL ESSENTIALS -->
+        <section class="section page-view" id="page-essentials">
+            <div class="page-topbar">
+                <button class="secondary-btn" type="button" onclick="openPage('currency')">← Currency</button>
+                <button class="small-btn" type="button" onclick="openPage('journal')">Travel Journal →</button>
+            </div>
+            <div class="section-heading">
+                <small>PACK & PREPARE</small>
+                <h2>Travel Essentials</h2>
+                <p>Track documents, gear, and pre-trip tasks so nothing is left behind.</p>
+            </div>
+
+            <div class="two-col">
+                <div class="panel">
+                    <h3>Packing & Prep Checklist</h3>
+                    <p class="hint">Check items off as you pack. Custom items save automatically in your browser.</p>
+                    <div style="display:flex;gap:10px;margin-bottom:10px">
+                        <input id="newEssentialInput" maxlength="120"
+                            placeholder="Add an item (e.g., Universal adapter, Rain jacket)..."
+                            onkeydown="if(event.key==='Enter'){event.preventDefault();addEssentialItem();}">
+                        <button class="small-btn" type="button" onclick="addEssentialItem()">Add</button>
+                    </div>
+                    <div id="essentialError" style="color:#a33c3c;font-size:12px;margin-bottom:10px;min-height:16px"></div>
+                    <div class="stack-gap" id="essentialsList"></div>
+                </div>
+
+                <div class="panel">
+                    <h3>Quick Pre-Departure Reminders</h3>
+                    <p class="hint">Smart reminders based on your current Trip Planner and Currency Converter settings.
+                    </p>
+                    <div class="stack-gap" id="smartReminders"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE: TRAVEL JOURNAL -->
+        <section class="section page-view" id="page-journal" style="background:#f5f2e8">
+            <div class="page-topbar">
+                <button class="secondary-btn" type="button" onclick="openPage('essentials')">← Essentials</button>
+                <button class="small-btn" type="button" onclick="openPage('safety')">Safety Guide →</button>
+            </div>
+            <div class="section-heading">
+                <small>CAPTURE MEMORIES</small>
+                <h2>Travel Journal</h2>
+                <p>Write trip notes, attach photos from your device, and keep highlights from every stop.</p>
+            </div>
+
+            <div class="two-col">
+                <div class="panel">
+                    <h3>New Journal Entry</h3>
+                    <form id="journalForm" class="stack-gap">
+                        <div class="field">
+                            <label for="journalTitle">Entry Title</label>
+                            <input id="journalTitle" maxlength="140"
+                                placeholder="Sunset over Charminar & street chai (Sample)" required>
+                        </div>
+                        <div class="field">
+                            <label for="journalDestination">Destination</label>
+                            <input id="journalDestination" maxlength="100"
+                                placeholder="e.g., Hyderabad, Tokyo, Paris" required>
+                        </div>
+                        <div class="field">
+                            <label for="journalDate">Date</label>
+                            <input id="journalDate" type="date" required>
+                        </div>
+                        <div class="field">
+                            <label for="journalPhotos">Attach Pictures (Files)</label>
+                            <input id="journalPhotos" type="file" accept="image/jpeg,image/png,image/webp,image/gif"
+                                multiple onchange="handleJournalPhotoFiles(event)">
+                            <small style="display:block;color:var(--muted);margin-top:6px">Select up to 6 JPG, PNG,
+                                WEBP, or GIF files per entry (max 5 MB each).</small>
+                            <div class="photo-preview-grid" id="journalPhotoPreview"></div>
+                        </div>
+                        <div class="field">
+                            <label for="journalNotes">Notes & Highlights</label>
+                            <textarea id="journalNotes" rows="4" maxlength="2000"
+                                placeholder="What stood out today? Food, routes, people, tips..." required></textarea>
+                        </div>
+                        <button class="primary-btn" type="submit">Save Journal Entry</button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <div
+                        style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+                        <h3 style="margin-bottom:0">Saved Entries (<span id="journalCount">0</span>)</h3>
+                        <input id="journalFilter" placeholder="Filter entries..." oninput="renderJournal()"
+                            style="max-width:210px;padding:9px 12px">
+                    </div>
+                    <div id="journalList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE: SAFETY -->
+        <section class="section safety-area page-view" id="page-safety">
+            <div class="page-topbar">
+                <button class="secondary-btn" type="button" onclick="openPage('journal')">← Journal</button>
+                <button class="small-btn" type="button" onclick="openPage('profile')">Profile →</button>
+            </div>
+            <div class="section-heading">
+                <small>PEACE OF MIND</small>
+                <h2>Travel Safety Guide</h2>
+                <p>Practical precautions for health, payments, navigation, and emergencies on the road.</p>
+            </div>
+
+            <div class="safety-grid">
+                <div class="safety-card">
+                    <h3>Documents & Money</h3>
+                    <ul>
+                        <li>Keep digital and printed copies of IDs, bookings, and insurance separate from originals.
+                        </li>
+                        <li>Carry small local cash alongside two cards in different pockets or bags.</li>
+                        <li>Enable bank transaction alerts and freeze cards immediately if misplaced.</li>
+                    </ul>
+                </div>
+                <div class="safety-card">
+                    <h3>Transit & Personal Safety</h3>
+                    <ul>
+                        <li>Share live trip location and accommodation details with a trusted contact.</li>
+                        <li>Use verified ride-hailing or licensed taxis, especially late at night.</li>
+                        <li>Keep bags zipped and worn in front in crowded markets, stations, and transit hubs.</li>
+                    </ul>
+                </div>
+                <div class="safety-card">
+                    <h3>Health & Weather</h3>
+                    <ul>
+                        <li>Stay hydrated, use sunscreen, and pack basic medications, rehydration salts, and bandages.
+                        </li>
+                        <li>Check local weather advisories, mountain/coastal conditions, and daylight hours before
+                            heading out.</li>
+                        <li>Follow local dress and photography customs at religious or heritage sites.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="emergency-box">
+                <h3>Emergency & Quick Contacts</h3>
+                <p style="font-size:13px;color:var(--muted)">Save local emergency numbers before arrival. Store a
+                    sample or personal emergency contact in your Profile.</p>
+                <div class="emergency-row">
+                    <span class="emergency-pill">India Universal Emergency: 112</span>
+                    <span class="emergency-pill">EU / UK Emergency: 112 / 999</span>
+                    <span class="emergency-pill">US / Canada Emergency: 911</span>
+                    <span class="emergency-pill" id="personalEmergencyBadge">Personal ICE: Not set</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE: PROFILE -->
+        <section class="section page-view" id="page-profile">
+            <div class="page-topbar">
+                <button class="secondary-btn" type="button" onclick="openPage('safety')">← Safety</button>
+                <button class="small-btn" type="button" onclick="openPage('home')">Home →</button>
+            </div>
+            <div class="section-heading">
+                <small>YOUR TRAVELLER SPACE</small>
+                <h2>Traveller Profile</h2>
+                <p>Customize your home currency, preferred travel style, and emergency contact.</p>
+            </div>
+
+            <div class="two-col">
+                <div class="panel">
+                    <h3 id="profileHeading">Guest Traveller</h3>
+                    <p class="hint" id="profileStatusNote">Demo mode: preferences and sample data are stored locally in
+                        this browser.</p>
+                    <form id="profileForm" class="stack-gap">
+                        <div class="field">
+                            <label for="profileName">Display Name</label>
+                            <input id="profileName" maxlength="80" placeholder="e.g., Alex Morgan (Sample)">
+                        </div>
+                        <div class="field">
+                            <label for="profileHomeCity">Home Base / City</label>
+                            <input id="profileHomeCity" maxlength="100" placeholder="e.g., Hyderabad, India">
+                        </div>
+                        <div class="field">
+                            <label for="profileCurrency">Default Currency</label>
+                            <select id="profileCurrency"></select>
+                        </div>
+                        <div class="field">
+                            <label for="profileStyle">Preferred Travel Style</label>
+                            <select id="profileStyle">
+                                <option value="budget">Budget</option>
+                                <option value="standard" selected>Standard</option>
+                                <option value="premium">Premium</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="profileEmergencyContact">Emergency Contact (Sample / In Case of Emergency)</label>
+                            <input id="profileEmergencyContact" maxlength="100"
+                                placeholder="e.g., Sam Taylor · +91-98000-00000">
+                        </div>
+                        <div id="profileError" style="color:#a33c3c;font-size:12px;min-height:16px"></div>
+                        <button class="primary-btn" type="submit">Save Profile</button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h3>Travel Snapshot</h3>
+                    <p class="hint">Summary of your saved items and preferences in this browser.</p>
+                    <div class="budget" style="margin-top:0">
+                        <div class="budget-row"><span>Account Status</span><strong id="snapAccount">Guest</strong></div>
+                        <div class="budget-row"><span>Home Base</span><strong id="snapHome">Not set</strong></div>
+                        <div class="budget-row"><span>Wishlisted Destinations</span><strong id="snapWishlist">0</strong>
+                        </div>
+                        <div class="budget-row"><span>Essentials Packed</span><strong id="snapEssentials">0 / 0</strong>
+                        </div>
+                        <div class="budget-row"><span>Journal Entries</span><strong id="snapJournal">0</strong></div>
+                        <div class="budget-row"><span>Emergency Contact</span><strong id="snapEmergency">Not
+                                set</strong></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- DESTINATION VIEW DETAILS MODAL -->
+    <div class="detail-modal-overlay" id="destinationDetailModal" onclick="handleDetailBackdropClick(event)">
+        <div class="detail-modal-card" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+            <button class="detail-close-btn" type="button" aria-label="Close details"
+                onclick="closeDestinationModal()">×</button>
+            <img class="detail-hero-img" id="detailModalImage" src="" alt="">
+            <div class="detail-body">
+                <h2 id="detailModalTitle" style="display:none"></h2>
+                <p class="detail-summary" id="detailModalSummary"></p>
+
+                <div class="detail-cat-rating">
+                    <div><strong>Category:</strong> <span id="detailModalCategory"></span></div>
+                    <div><strong>Rating:</strong> <span style="color:#e0a32e">★</span> <strong
+                            id="detailModalRating"></strong></div>
+                </div>
+
+                <div class="detail-info-block">
+                    <div class="detail-info-title">📍 Popular Attractions</div>
+                    <div class="detail-info-sub" id="detailModalAttractions"></div>
+                </div>
+
+                <div class="detail-info-block">
+                    <div class="detail-info-title">🍽️ Famous Foods</div>
+                    <div class="detail-info-sub" id="detailModalFoods"></div>
+                </div>
+
+                <div class="detail-info-block">
+                    <div class="detail-info-title">🏨 Accommodation</div>
+                    <div class="detail-info-sub" id="detailModalAccommodation"></div>
+                </div>
+
+                <div class="detail-info-block">
+                    <div class="detail-info-title">🚆 Transportation</div>
+                    <div class="detail-info-sub" id="detailModalTransport"></div>
+                </div>
+
+                <div class="detail-budget-line">
+                    Estimated starting budget: <span id="detailModalBudget"></span>
+                </div>
+
+                <div class="detail-modal-actions">
+                    <button class="modal-plan-btn" type="button" id="detailModalPlanBtn">Plan a Trip</button>
+                    <button class="modal-wishlist-btn" type="button" id="detailModalWishlistBtn">♡ Wishlist</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="logo" style="color:var(--gold)">Voyage<span>.</span></div>
+        <p>Travel More, Live Better.</p>
+        <p>Discover places. Create memories. Explore the world.</p>
+        <p>© 2026 Voyage. All rights reserved.</p>
+    </footer>
+
+    <!-- LOGIN / REGISTER MODAL -->
+    <div class="auth-overlay" id="authModal">
+        <div class="auth-box">
+            <button class="close-auth" type="button" onclick="closeAuth()">×</button>
+            <h2 id="authTitle">Welcome Back!</h2>
+            <p id="authSubtitle">Demo login stored locally in your browser.</p>
+
+            <form id="authForm">
+                <input id="authName" maxlength="80" placeholder="Sample user name (e.g., Jordan Lee)"
+                    style="display:none">
+                <input id="authEmail" type="email" maxlength="120" placeholder="Sample email (e.g., demo@example.com)"
+                    required>
+                <div class="password-wrap">
+                    <input id="authPassword" type="password" placeholder="Password (minimum 6 characters)" required
+                        minlength="6" maxlength="128">
+                    <button class="toggle-pass-btn" type="button" id="togglePasswordBtn"
+                        onclick="togglePasswordVisibility()">Show</button>
+                </div>
+                <button class="primary-btn" type="submit" id="authSubmit">Login</button>
+            </form>
+
+            <p id="authMessage"></p>
+            <p> <span id="authSwitchText">New here?</span>
+                <button class="secondary-btn" type="button" style="padding:5px 10px" onclick="switchAuth()"
+                    id="authSwitchButton">Register</button>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // PAGE NAVIGATION
+        // ==========================================
+
+        function openPage(pageName) {
+            document.querySelectorAll(".page-view").forEach(el => {
+                el.classList.remove("active");
+            });
+            const target = document.getElementById("page-" + pageName);
+            if (target) {
+                target.classList.add("active");
+            }
+            document.querySelectorAll(".navlinks button[data-page]").forEach(btn => {
+                btn.classList.toggle("active", btn.getAttribute("data-page") === pageName);
+            });
+            if (pageName === "wishlist") {
+                renderWishlistPage();
+            }
+            if (pageName === "planner") {
+                renderBudgetSuggestions();
+            }
+            closeMenu();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function toggleMenu() { document.getElementById("navlinks").classList.toggle("show") }
+        function closeMenu() { document.getElementById("navlinks").classList.remove("show") }
+
+        // ==========================================
+        // CONFIGURATION (NO HARDCODED SECRET KEYS)
+        // ==========================================
+
+        // Replace with a runtime/server-provided key when deploying live attraction lookups
+        const API_KEY = window.VOYAGE_OTM_API_KEY || "";
+        const OTM = "https://api.opentripmap.com/0.1/en/places";
+
+        const destinations = [
+            {
+                id: "hyderabad",
+                name: "Hyderabad",
+                country: "India",
+                category: "Heritage",
+                rating: 4.6,
+                lat: 17.385,
+                lon: 78.4867,
+                image: "https://images.unsplash.com/photo-1562979314-bee7453e911c?auto=format&fit=crop&w=800&q=80",
+                description: "Explore historic monuments, bustling bazaars, and royal culinary traditions.",
+                attractions: "Charminar • Golconda Fort • Hussain Sagar Lake",
+                foods: "Hyderabadi Dum Biryani • Haleem • Irani Chai & Osmania Biscuits",
+                accommodation: "Heritage hotels, business stays and budget guesthouses",
+                transport: "Metro rail, app cabs, auto-rickshaws and local buses",
+                budget: 2500
+            },
+            {
+                id: "goa",
+                name: "Goa",
+                country: "India",
+                category: "Beach",
+                rating: 4.8,
+                lat: 15.2993,
+                lon: 74.124,
+                image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=800&q=80",
+                description: "Relax on beautiful beaches, enjoy water sports and explore vibrant nightlife.",
+                attractions: "Baga Beach • Fort Aguada • Dudhsagar Falls",
+                foods: "Goan Fish Curry • Bebinca • Vindaloo",
+                accommodation: "Beach resorts, guesthouses and budget hotels",
+                transport: "Flights, trains, buses and rental scooters",
+                budget: 8500
+            },
+            {
+                id: "jaipur",
+                name: "Jaipur",
+                country: "India",
+                category: "Heritage",
+                rating: 4.6,
+                lat: 26.9124,
+                lon: 75.7873,
+                image: "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=800&q=80",
+                description: "Discover royal palaces, hilltop forts, and colourful handicraft markets.",
+                attractions: "Hawa Mahal • Amber Fort • City Palace",
+                foods: "Dal Baati Churma • Ghewar • Pyaaz Kachori",
+                accommodation: "Royal havelis, boutique hotels and budget stays",
+                transport: "Flights, rail connections, cabs and auto-rickshaws",
+                budget: 3000
+            },
+            {
+                id: "manali",
+                name: "Manali",
+                country: "India",
+                category: "Mountains",
+                rating: 4.8,
+                lat: 32.2432,
+                lon: 77.1892,
+                image: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80",
+                description: "Experience snow-capped peaks, pine valleys, and high-altitude adventure.",
+                attractions: "Solang Valley • Hadimba Temple • Rohtang Pass",
+                foods: "Siddu • Trout Fish • Dham",
+                accommodation: "Mountain cottages, riverside resorts and homestays",
+                transport: "Overnight buses, private cabs and local taxis",
+                budget: 3500
+            },
+            {
+                id: "paris",
+                name: "Paris",
+                country: "France",
+                category: "Culture",
+                rating: 4.8,
+                lat: 48.8566,
+                lon: 2.3522,
+                image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80",
+                description: "Stroll along the Seine, visit world-class museums, and enjoy cafe culture.",
+                attractions: "Eiffel Tower • Louvre Museum • Montmartre",
+                foods: "Croissants • Steak Frites • Macarons",
+                accommodation: "Boutique city hotels, apartments and hostels",
+                transport: "Paris Metro, RER trains, walking and taxis",
+                budget: 14000
+            },
+            {
+                id: "dubai",
+                name: "Dubai",
+                country: "UAE",
+                category: "City & Desert",
+                rating: 4.7,
+                lat: 25.2048,
+                lon: 55.2708,
+                image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80",
+                description: "Pair futuristic skyscrapers and waterfront souks with golden desert dunes.",
+                attractions: "Burj Khalifa • Dubai Marina • Desert Safari",
+                foods: "Shawarma • Al Harees • Karak Chai",
+                accommodation: "Luxury towers, marina hotels and city apartments",
+                transport: "Dubai Metro, ride-hailing, buses and water taxis",
+                budget: 12000
+            },
+            {
+                id: "bali",
+                name: "Bali",
+                country: "Indonesia",
+                category: "Tropical",
+                rating: 4.8,
+                lat: -8.4095,
+                lon: 115.1889,
+                image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80",
+                description: "Unwind among terraced rice fields, cliffside temples, and surf beaches.",
+                attractions: "Uluwatu Temple • Tegallalang Rice Terraces • Ubud",
+                foods: "Nasi Goreng • Bebek Betutu • Satay Lilit",
+                accommodation: "Jungle villas, beachfront resorts and guesthouses",
+                transport: "Private drivers, scooters and airport transfers",
+                budget: 5000
+            },
+            {
+                id: "london",
+                name: "London",
+                country: "United Kingdom",
+                category: "City & History",
+                rating: 4.7,
+                lat: 51.5072,
+                lon: -0.1276,
+                image: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80",
+                description: "Explore royal landmarks, West End theatres, and lively neighbourhood markets.",
+                attractions: "Tower of London • British Museum • Westminster",
+                foods: "Fish & Chips • Sunday Roast • Sticky Toffee Pudding",
+                accommodation: "City hotels, serviced apartments and budget stays",
+                transport: "London Underground, red buses, trains and black cabs",
+                budget: 15000
+            },
+            {
+                id: "singapore",
+                name: "Singapore",
+                country: "Singapore",
+                category: "Modern City",
+                rating: 4.8,
+                lat: 1.3521,
+                lon: 103.8198,
+                image: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=800&q=80",
+                description: "Discover lush sky gardens, diverse food streets, and sleek waterfront sights.",
+                attractions: "Gardens by the Bay • Marina Bay Sands • Sentosa",
+                foods: "Hainanese Chicken Rice • Laksa • Chili Crab",
+                accommodation: "Marina hotels, boutique stays and city hostels",
+                transport: "MRT subway, buses, walking and taxis",
+                budget: 10000
+            },
+            {
+                id: "tokyo",
+                name: "Tokyo",
+                country: "Japan",
+                category: "Culture & Tech",
+                rating: 4.9,
+                lat: 35.6762,
+                lon: 139.6503,
+                image: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=800&q=80",
+                description: "Blend serene shrines and quiet lanes with neon districts and world-class dining.",
+                attractions: "Senso-ji Temple • Shibuya Crossing • Meiji Shrine",
+                foods: "Sushi • Ramen • Tempura",
+                accommodation: "Business hotels, ryokan stays and capsule hotels",
+                transport: "JR & subway lines, Shinkansen links and IC cards",
+                budget: 16000
+            }
+        ];
+
+        // ==========================================
+        // SANITIZATION & INPUT HELPERS
+        // ==========================================
+
+        function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, c => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            }[c]));
+        }
+
+        function isSafeImageDataUrl(src) {
+            return typeof src === "string" &&
+                /^data:image\/(jpeg|jpg|png|gif|webp);base64,[A-Za-z0-9+/=]+$/i.test(src.trim());
+        }
+
+        function isSafeHttpUrl(url) {
+            if (typeof url !== "string") return false;
+            try {
+                const parsed = new URL(url.trim());
+                return parsed.protocol === "https:" || parsed.protocol === "http:";
+            } catch (_) {
+                return false;
+            }
+        }
+
+        function isValidEmergencyContact(value) {
+            if (!value) return true;
+            return value.length >= 3 && value.length <= 100 && /^[A-Za-z0-9 .,'()\-+@/]+$/.test(value);
+        }
+
+        // ==========================================
+        // WISHLIST, VIEW DETAILS MODAL & DESTINATION CARDS
+        // ==========================================
+
+        let activeDetailIndex = null;
+
+        function getWishlist() {
+            try {
+                const parsed = JSON.parse(localStorage.getItem("voyageWishlist") || "[]");
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function saveWishlist(list) {
+            localStorage.setItem("voyageWishlist", JSON.stringify(list));
+            updateWishlistCounts();
+            renderDestinations();
+            if (document.getElementById("page-wishlist")?.classList.contains("active")) {
+                renderWishlistPage();
+            }
+            if (activeDetailIndex !== null && document.getElementById("destinationDetailModal")?.classList.contains("show")) {
+                syncDetailModalWishlistButton(destinations[activeDetailIndex]?.id);
+            }
+            updateSnapshot();
+        }
+
+        function toggleWishlist(destId) {
+            const list = getWishlist();
+            const exists = list.includes(destId);
+            const updated = exists ? list.filter(id => id !== destId) : [...list, destId];
+            saveWishlist(updated);
+        }
+
+        function updateWishlistCounts() {
+            const count = getWishlist().length;
+            const navEl = document.getElementById("navWishlistCount");
+            const topEl = document.getElementById("topWishlistCount");
+            if (navEl) navEl.textContent = String(count);
+            if (topEl) topEl.textContent = String(count);
+        }
+
+        function formatStartingBudget(amount) {
+            return new Intl.NumberFormat("en-IN", {
+                style: "currency", currency: "INR", maximumFractionDigits: 0
+            }).format(amount);
+        }
+
+        function buildDestinationCardHTML(d, index, isSaved) {
+            return `
+  <div class="destination-card">
+   <div class="card-img-wrap">
+    <img src="${d.image}" alt="${escapeHTML(d.name)}, ${escapeHTML(d.country)}">
+    <button class="card-heart-btn ${isSaved ? "saved" : ""}" type="button"
+      aria-label="${isSaved ? "Remove " + escapeHTML(d.name) + " from wishlist" : "Add " + escapeHTML(d.name) + " to wishlist"}"
+      aria-pressed="${isSaved}" onclick="toggleWishlist('${escapeHTML(d.id)}')">
+     ${isSaved ? "♥" : "♡"}
+    </button>
+   </div>
+   <div class="destination-info">
+    <span class="category-pill">${escapeHTML(d.category)}</span>
+    <h3>${escapeHTML(d.name)}, ${escapeHTML(d.country)}</h3>
+    <p>${escapeHTML(d.description)}</p>
+    <div class="card-meta-row">
+     <span class="rating-inline"><span class="star">★</span> ${Number(d.rating).toFixed(1)}</span>
+     <span class="budget-inline">From ${formatStartingBudget(d.budget)}</span>
+    </div>
+    <div class="destination-actions">
+     <button class="view-details-btn" type="button" onclick="openDestinationModal(${index})">View Details</button>
+    </div>
+   </div>
+  </div>`;
+        }
+
+        function renderDestinations() {
+            const wishlist = getWishlist();
+            document.getElementById("destinationGrid").innerHTML = destinations.map((d, i) =>
+                buildDestinationCardHTML(d, i, wishlist.includes(d.id))
+            ).join("");
+        }
+
+        function renderWishlistPage() {
+            const wishlist = getWishlist();
+            const grid = document.getElementById("wishlistGrid");
+            if (!grid) return;
+
+            const savedItems = destinations
+                .map((d, i) => ({ dest: d, index: i }))
+                .filter(item => wishlist.includes(item.dest.id));
+
+            if (!savedItems.length) {
+                grid.innerHTML = `
+  <div class="panel" style="grid-column:1/-1;text-align:center">
+   <h3>Your wishlist is empty</h3>
+   <p class="hint" style="margin-top:8px">Click the heart icon or the Wishlist button inside any destination's details to save it here.</p>
+   <button class="small-btn" type="button" onclick="openPage('destinations')">Browse Destinations →</button>
+  </div>`;
+                return;
+            }
+
+            grid.innerHTML = savedItems
+                .map(item => buildDestinationCardHTML(item.dest, item.index, true))
+                .join("");
+        }
+
+        function syncDetailModalWishlistButton(destId) {
+            const btn = document.getElementById("detailModalWishlistBtn");
+            if (!btn || !destId) return;
+            const isSaved = getWishlist().includes(destId);
+            btn.classList.toggle("saved", isSaved);
+            btn.setAttribute("aria-pressed", String(isSaved));
+            btn.innerHTML = isSaved ? "♥ Wishlisted" : "♡ Wishlist";
+        }
+
+        function openDestinationModal(index) {
+            const d = destinations[index];
+            if (!d) return;
+            activeDetailIndex = index;
+
+            document.getElementById("detailModalImage").src = d.image;
+            document.getElementById("detailModalImage").alt = `${d.name}, ${d.country}`;
+            document.getElementById("detailModalTitle").textContent = `${d.name}, ${d.country}`;
+            document.getElementById("detailModalSummary").textContent = d.description;
+            document.getElementById("detailModalCategory").textContent = d.category;
+            document.getElementById("detailModalRating").textContent = Number(d.rating).toFixed(1);
+            document.getElementById("detailModalAttractions").textContent = d.attractions;
+            document.getElementById("detailModalFoods").textContent = d.foods;
+            document.getElementById("detailModalAccommodation").textContent = d.accommodation;
+            document.getElementById("detailModalTransport").textContent = d.transport;
+            document.getElementById("detailModalBudget").textContent = formatStartingBudget(d.budget);
+
+            syncDetailModalWishlistButton(d.id);
+
+            document.getElementById("detailModalWishlistBtn").onclick = () => toggleWishlist(d.id);
+            document.getElementById("detailModalPlanBtn").onclick = () => {
+                closeDestinationModal();
+                planTripForDestination(index);
+            };
+
+            document.getElementById("destinationDetailModal").classList.add("show");
+        }
+
+        function closeDestinationModal() {
+            document.getElementById("destinationDetailModal").classList.remove("show");
+            activeDetailIndex = null;
+        }
+
+        function handleDetailBackdropClick(event) {
+            if (event.target.id === "destinationDetailModal") {
+                closeDestinationModal();
+            }
+        }
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                closeDestinationModal();
+                closeAuth();
+            }
+        });
+
+        function planTripForDestination(index) {
+            document.getElementById("tripDestination").value = index;
+            openPage("planner");
+        }
+
+        function fillDestinations() {
+            const options = destinations.map((d, i) =>
+                `<option value="${i}">${escapeHTML(d.name)}, ${escapeHTML(d.country)} (★ ${d.rating.toFixed(1)} · From ${formatStartingBudget(d.budget)})</option>`
+            ).join("");
+            document.getElementById("placeDestination").innerHTML = options;
+            document.getElementById("tripDestination").innerHTML = options;
+        }
+
+        // ==========================================
+        // AUTHENTICATION - LOCAL DEMO ONLY
+        // ==========================================
+
+        let authMode = "login";
+
+        function setAuthMessage(text, isSuccess = false) {
+            const el = document.getElementById("authMessage");
+            el.style.color = isSuccess ? "#1f7a4c" : "#b33";
+            el.textContent = text;
+        }
+
+        function resetPasswordInput() {
+            const passInput = document.getElementById("authPassword");
+            const toggleBtn = document.getElementById("togglePasswordBtn");
+            passInput.type = "password";
+            toggleBtn.textContent = "Show";
+        }
+
+        function togglePasswordVisibility() {
+            const passInput = document.getElementById("authPassword");
+            const toggleBtn = document.getElementById("togglePasswordBtn");
+            const isHidden = passInput.type === "password";
+            passInput.type = isHidden ? "text" : "password";
+            toggleBtn.textContent = isHidden ? "Hide" : "Show";
+        }
+
+        async function hashPassword(password) {
+            const data = new TextEncoder().encode(password);
+            const hash = await crypto.subtle.digest("SHA-256", data);
+            return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+        }
+
+        function openAuth(mode) {
+            authMode = mode;
+            updateAuthForm();
+            resetPasswordInput();
+            document.getElementById("authModal").style.display = "flex";
+            setAuthMessage("");
+        }
+
+        function closeAuth() {
+            resetPasswordInput();
+            document.getElementById("authModal").style.display = "none";
+        }
+
+        function switchAuth() {
+            authMode = authMode === "login" ? "register" : "login";
+            updateAuthForm();
+            resetPasswordInput();
+            setAuthMessage("");
+        }
+
+        function updateAuthForm() {
+            const registering = authMode === "register";
+            document.getElementById("authTitle").textContent = registering ? "Create Demo Account" : "Welcome Back!";
+            document.getElementById("authSubtitle").textContent = registering
+                ? "Local demo account stored in this browser."
+                : "Sign in to your local demo session.";
+            document.getElementById("authName").style.display = registering ? "block" : "none";
+            document.getElementById("authName").required = registering;
+            document.getElementById("authSubmit").textContent = registering ? "Register" : "Login";
+            document.getElementById("authSwitchText").textContent = registering ? "Already have an account?" : "New here?";
+            document.getElementById("authSwitchButton").textContent = registering ? "Login" : "Register";
+        }
+
+        document.getElementById("authForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById("authName").value.trim();
+            const email = document.getElementById("authEmail").value.trim().toLowerCase();
+            const password = document.getElementById("authPassword").value;
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                setAuthMessage("Please enter a valid email address.");
+                return;
+            }
+
+            if (password.length < 6) {
+                setAuthMessage("Password must contain at least 6 characters.");
+                return;
+            }
+
+            if (authMode === "register" && name.length < 2) {
+                setAuthMessage("Please enter at least 2 characters for your name.");
+                return;
+            }
+
+            const accounts = JSON.parse(localStorage.getItem("voyageAccounts") || "{}");
+            const hashed = await hashPassword(password);
+
+            if (authMode === "register") {
+                if (accounts[email]) {
+                    setAuthMessage("An account with this email already exists.");
+                    return;
+                }
+                accounts[email] = { name: name, password: hashed };
+                localStorage.setItem("voyageAccounts", JSON.stringify(accounts));
+                setAuthMessage("Demo account created! You can now log in.", true);
+                authMode = "login";
+                updateAuthForm();
+                resetPasswordInput();
+                document.getElementById("authPassword").value = "";
+                return;
+            }
+
+            if (!accounts[email] || accounts[email].password !== hashed) {
+                setAuthMessage("Incorrect email or password.");
+                return;
+            }
+
+            localStorage.setItem("voyageUser", JSON.stringify({
+                name: accounts[email].name, email
+            }));
+
+            const profile = getProfileData();
+            if (!profile.name) profile.name = accounts[email].name;
+            saveProfileData(profile);
+
+            closeAuth();
+            updateUser();
+            loadProfileForm();
+            openPage("profile");
+        });
+
+        function updateUser() {
+            const user = JSON.parse(localStorage.getItem("voyageUser") || "null");
+            document.getElementById("userLabel").textContent = user ? "Hi, " + user.name : "";
+            document.getElementById("loginButton").style.display = user ? "none" : "block";
+            document.getElementById("registerButton").style.display = user ? "none" : "block";
+            document.getElementById("logoutButton").style.display = user ? "block" : "none";
+            updateSnapshot();
+        }
+
+        function logout() {
+            localStorage.removeItem("voyageUser");
+            updateUser();
+            loadProfileForm();
+        }
+
+        // ==========================================
+        // OPENTRIPMAP - LIVE PLACES
+        // ==========================================
+
+        let currentPlaces = [];
+
+        async function fetchPlaces(destination, radius = 20000) {
+            if (!API_KEY) {
+                throw new Error("No OpenTripMap API key configured. Set window.VOYAGE_OTM_API_KEY to enable live attraction lookups.");
+            }
+            const url = `${OTM}/radius?radius=${radius}&lon=${destination.lon}&lat=${destination.lat}&limit=24&rate=2&format=json&apikey=${encodeURIComponent(API_KEY)}`;
+            const response = await fetch(url);
+            if (!response.ok) throw new Error("OpenTripMap request failed: " + response.status);
+            const data = await response.json();
+            if (!Array.isArray(data)) throw new Error("No attraction data returned.");
+            return data.filter(p => p.name && p.point && Number.isFinite(p.point.lat) && Number.isFinite(p.point.lon));
+        }
+
+        async function loadPlaces() {
+            const index = Number(document.getElementById("placeDestination").value);
+            const destination = destinations[index];
+            const grid = document.getElementById("placeGrid");
+            const status = document.getElementById("placesStatus");
+
+            grid.innerHTML = "";
+            if (!API_KEY) {
+                status.textContent = "Live attraction search is paused until an OpenTripMap API key is provided.";
+                return;
+            }
+            status.textContent = "Finding attractions around " + destination.name + "...";
+
+            try {
+                currentPlaces = await fetchPlaces(destination, 20000);
+                renderPlaces(currentPlaces);
+                status.textContent = `Found ${currentPlaces.length} attractions around ${destination.name}.`;
+            } catch (error) {
+                status.textContent = "Could not load live attractions.";
+                grid.innerHTML = `<div class="error">${escapeHTML(error.message)}</div>`;
+            }
+        }
+
+        function renderPlaces(places) {
+            const grid = document.getElementById("placeGrid");
+            if (!places.length) {
+                grid.innerHTML = "<p>No matching attractions found.</p>";
+                return;
+            }
+
+            grid.innerHTML = places.map(p => `
+  <div class="place-card">
+   <div>
+    <span class="tag">${escapeHTML(formatKinds(p.kinds))}</span>
+    <h3>${escapeHTML(p.name)}</h3>
+    <p>${p.dist ? (p.dist / 1000).toFixed(1) + " km from destination centre." : "Interesting place to visit."}</p>
+   </div>
+   <button class="small-btn" type="button" onclick="showPlaceDetails('${encodeURIComponent(p.xid)}')">View Details</button>
+  </div>`).join("");
+        }
+
+        function filterPlaces() {
+            const q = document.getElementById("placeSearch").value.trim().toLowerCase();
+            const filtered = currentPlaces.filter(p =>
+                p.name.toLowerCase().includes(q) || (p.kinds || "").toLowerCase().includes(q)
+            );
+            renderPlaces(filtered);
+        }
+
+        function formatKinds(k) {
+            return (k || "Attraction").split(",").slice(0, 2).join(" · ").replaceAll("_", " ");
+        }
+
+        async function showPlaceDetails(encodedXid) {
+            const xid = decodeURIComponent(encodedXid);
+            const status = document.getElementById("placesStatus");
+            if (!API_KEY) {
+                status.textContent = "API key required for attraction details.";
+                return;
+            }
+            status.textContent = "Loading attraction details...";
+
+            try {
+                const response = await fetch(`${OTM}/xid/${encodeURIComponent(xid)}?apikey=${encodeURIComponent(API_KEY)}`);
+                if (!response.ok) throw new Error("Details unavailable.");
+                const d = await response.json();
+
+                const p = currentPlaces.find(x => x.xid === xid);
+                const description = d.wikipedia_extracts?.text || d.info?.descr || "Discover this attraction and explore its surroundings.";
+                const safeWikiLink = isSafeHttpUrl(d.wikipedia)
+                    ? `<a href="${escapeHTML(d.wikipedia)}" target="_blank" rel="noopener noreferrer">Read more ↗</a>`
+                    : "";
+
+                document.getElementById("placeGrid").innerHTML = `
+   <div class="place-card" style="grid-column:1/-1">
+    <div>
+     <span class="tag">${escapeHTML(formatKinds(p?.kinds))}</span>
+     <h3>${escapeHTML(d.name || p?.name || "Attraction")}</h3>
+     <p>${escapeHTML(description.slice(0, 1200))}</p>
+     ${safeWikiLink}
+    </div>
+    <div style="margin-top:16px">
+     <button class="secondary-btn" type="button" onclick="renderPlaces(currentPlaces)">← Back to places</button>
+    </div>
+   </div>`;
+                status.textContent = "Attraction details";
+            } catch (e) {
+                status.textContent = "Unable to load additional information.";
+            }
+        }
+
+        // ==========================================
+        // WEATHER FORECAST (OPEN-METEO)
+        // ==========================================
+
+        function describeWeatherCode(code) {
+            const c = Number(code);
+            if (c === 0) return "Clear sky";
+            if (c === 1) return "Mainly clear";
+            if (c === 2) return "Partly cloudy";
+            if (c === 3) return "Overcast";
+            if (c === 45 || c === 48) return "Foggy";
+            if (c >= 51 && c <= 57) return "Drizzle";
+            if (c >= 61 && c <= 67) return "Rain";
+            if (c >= 71 && c <= 77) return "Snow";
+            if (c >= 80 && c <= 82) return "Rain showers";
+            if (c >= 85 && c <= 86) return "Snow showers";
+            if (c >= 95) return "Thunderstorm";
+            return "Variable weather";
+        }
+
+        async function fetchDestinationWeather(destination, days) {
+            const forecastDays = Math.min(Math.max(days, 1), 7);
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${destination.lat}&longitude=${destination.lon}&current=temperature_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=${forecastDays}&timezone=auto`;
+            const res = await fetch(url);
+            if (!res.ok) throw new Error("Weather request failed (" + res.status + ")");
+            return await res.json();
+        }
+
+        function renderWeatherSection(destination, days, weatherData) {
+            if (!weatherData || !weatherData.daily) {
+                return `
+   <div class="weather-box">
+    <h3>Destination Weather · ${escapeHTML(destination.name)}</h3>
+    <p class="weather-summary">Live weather forecast could not be loaded right now. Check local forecasts closer to departure.</p>
+   </div>`;
+            }
+
+            const currentTemp = weatherData.current?.temperature_2m;
+            const currentCode = weatherData.current?.weather_code;
+            const currentWind = weatherData.current?.wind_speed_10m;
+            const times = weatherData.daily.time || [];
+            const codes = weatherData.daily.weather_code || [];
+            const maxTemps = weatherData.daily.temperature_2m_max || [];
+            const minTemps = weatherData.daily.temperature_2m_min || [];
+            const rainChances = weatherData.daily.precipitation_probability_max || [];
+
+            const cards = times.map((dateStr, idx) => {
+                const label = idx === 0 ? "Day 1 (Today)" : `Day ${idx + 1} (${dateStr})`;
+                const cond = describeWeatherCode(codes[idx]);
+                const hi = maxTemps[idx] !== undefined ? Math.round(maxTemps[idx]) + "°C" : "--";
+                const lo = minTemps[idx] !== undefined ? Math.round(minTemps[idx]) + "°C" : "--";
+                const rain = rainChances[idx] !== undefined ? rainChances[idx] + "%" : "--";
+                return `
+   <div class="weather-day">
+    <strong>${escapeHTML(label)}</strong>
+    <div class="weather-cond">${escapeHTML(cond)}</div>
+    <div class="weather-meta">High ${escapeHTML(hi)} · Low ${escapeHTML(lo)}<br>Rain chance: ${escapeHTML(rain)}</div>
+   </div>`;
+            }).join("");
+
+            const currentLine = (currentTemp !== undefined)
+                ? `Current in ${escapeHTML(destination.name)}: <strong>${Math.round(currentTemp)}°C</strong> (${escapeHTML(describeWeatherCode(currentCode))}${currentWind !== undefined ? ", wind " + Math.round(currentWind) + " km/h" : ""}).`
+                : `Forecast for up to ${Math.min(days, 7)} day(s) in ${escapeHTML(destination.name)}.`;
+
+            return `
+  <div class="weather-box">
+   <h3>Weather Forecast · ${escapeHTML(destination.name)}</h3>
+   <p class="weather-summary">${currentLine}</p>
+   <div class="weather-grid">${cards}</div>
+  </div>`;
+        }
+
+        // ==========================================
+        // SMART TRIP PLANNER & BUDGET SUGGESTIONS
+        // ==========================================
+
+        const STYLE_MULTIPLIERS = { budget: 0.75, standard: 1, premium: 1.65 };
+
+        function estimateDestinationTripCost(destination, days, people, style) {
+            const multiplier = STYLE_MULTIPLIERS[style] ?? 1;
+            return destination.budget * multiplier * days * people;
+        }
+
+        function getSanitizedTripDays() {
+            const raw = Number(document.getElementById("tripDays")?.value);
+            if (!Number.isFinite(raw)) return 3;
+            return Math.min(Math.max(Math.round(raw), 1), 30);
+        }
+
+        function getSanitizedTravellers() {
+            const raw = Number(document.getElementById("travellers")?.value);
+            if (!Number.isFinite(raw)) return 1;
+            return Math.min(Math.max(Math.round(raw), 1), 20);
+        }
+
+        function selectSuggestedDestination(index, autoGenerate = false) {
+            const selectEl = document.getElementById("tripDestination");
+            if (!selectEl) return;
+            selectEl.value = String(index);
+            renderBudgetSuggestions();
+            renderSmartReminders();
+            if (autoGenerate) {
+                generateTrip();
+            }
+        }
+
+        function renderBudgetSuggestions() {
+            const box = document.getElementById("budgetSuggestions");
+            if (!box) return;
+
+            const budgetRaw = document.getElementById("tripBudget")?.value;
+            const userBudget = budgetRaw === "" || budgetRaw === undefined ? NaN : Number(budgetRaw);
+
+            if (!Number.isFinite(userBudget) || userBudget < 500) {
+                box.style.display = "none";
+                box.innerHTML = "";
+                return;
+            }
+
+            const days = getSanitizedTripDays();
+            const people = getSanitizedTravellers();
+            const style = document.getElementById("travelStyle")?.value || "standard";
+            const selectedIdx = Number(document.getElementById("tripDestination")?.value || 0);
+
+            const money = n => new Intl.NumberFormat("en-IN", {
+                style: "currency", currency: "INR", maximumFractionDigits: 0
+            }).format(n);
+
+            const ranked = destinations
+                .map((d, idx) => ({
+                    dest: d,
+                    index: idx,
+                    estimatedCost: estimateDestinationTripCost(d, days, people, style)
+                }))
+                .sort((a, b) => a.estimatedCost - b.estimatedCost);
+
+            const withinBudget = ranked.filter(item => item.estimatedCost <= userBudget);
+            const isFallback = withinBudget.length === 0;
+            const shown = (isFallback ? ranked.slice(0, 3) : withinBudget).slice(0, 6);
+
+            const headingText = isFallback
+                ? `Closest Destinations Near ${money(userBudget)}`
+                : `Destinations Within ${money(userBudget)} (${withinBudget.length} match${withinBudget.length === 1 ? "" : "es"})`;
+
+            const subText = isFallback
+                ? `No destinations fit ${money(userBudget)} for ${days} day(s), ${people} traveller(s) (${style}). Lowest-cost options:`
+                : `Estimated for ${days} day(s), ${people} traveller(s) in ${style} style.`;
+
+            box.style.display = "block";
+            box.innerHTML = `
+  <div class="budget-suggestions-head">
+   <div>
+    <h3>${escapeHTML(headingText)}</h3>
+    <p style="font-size:12px;color:var(--muted);margin-top:2px">${escapeHTML(subText)}</p>
+   </div>
+   <button class="danger-btn" type="button" onclick="clearTripBudget()">Clear Budget</button>
+  </div>
+  <div class="budget-match-grid">
+   ${shown.map(item => {
+                const isSelected = item.index === selectedIdx;
+                const diff = userBudget - item.estimatedCost;
+                const statusBadge = item.estimatedCost <= userBudget
+                    ? `Fits budget (${money(diff)} left)`
+                    : `${money(Math.abs(diff))} over budget`;
+                return `
+     <div class="budget-match-card ${isSelected ? "selected-dest" : ""}">
+      <div>
+       <span class="category-pill" style="margin-bottom:6px">${escapeHTML(item.dest.category)} · ★ ${item.dest.rating.toFixed(1)}</span>
+       <h4>${escapeHTML(item.dest.name)}, ${escapeHTML(item.dest.country)}</h4>
+       <div class="budget-match-meta" style="margin-top:4px">${escapeHTML(item.dest.attractions)}</div>
+       <div class="budget-match-cost" style="margin-top:8px">Est. ${money(item.estimatedCost)}</div>
+       <div style="font-size:11px;color:var(--muted);margin-top:2px">${escapeHTML(statusBadge)}</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+       <button class="small-btn" type="button" onclick="selectSuggestedDestination(${item.index}, false)">
+        ${isSelected ? "Selected ✓" : "Select"}
+       </button>
+       <button class="secondary-btn" type="button" style="padding:8px 12px;font-size:12px"
+        onclick="selectSuggestedDestination(${item.index}, true)">Plan Trip</button>
+      </div>
+     </div>`;
+            }).join("")}
+  </div>`;
+        }
+
+        function clearTripBudget() {
+            const input = document.getElementById("tripBudget");
+            if (input) input.value = "";
+            renderBudgetSuggestions();
+        }
+
+        function distanceKm(a, b) {
+            const rad = n => n * Math.PI / 180;
+            const dLat = rad(b.lat - a.lat);
+            const dLon = rad(b.lon - a.lon);
+            const x = Math.sin(dLat / 2) ** 2 +
+                Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2;
+            return 6371 * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+        }
+
+        function arrangeByDistance(places, destination) {
+            const remaining = [...places];
+            const ordered = [];
+            let current = { lat: destination.lat, lon: destination.lon };
+
+            while (remaining.length) {
+                let best = 0;
+                let shortest = Infinity;
+
+                remaining.forEach((p, i) => {
+                    const d = distanceKm(current, { lat: p.point.lat, lon: p.point.lon });
+                    if (d < shortest) { shortest = d; best = i; }
+                });
+
+                const next = remaining.splice(best, 1)[0];
+                ordered.push(next);
+                current = { lat: next.point.lat, lon: next.point.lon };
+            }
+
+            return ordered;
+        }
+
+        async function generateTrip() {
+            const index = Number(document.getElementById("tripDestination").value);
+            const destination = destinations[index];
+            const daysInput = Number(document.getElementById("tripDays").value);
+            const people = Number(document.getElementById("travellers").value);
+            const style = document.getElementById("travelStyle").value;
+            const budgetRaw = document.getElementById("tripBudget")?.value;
+            const userBudget = budgetRaw === "" || budgetRaw === undefined ? NaN : Number(budgetRaw);
+
+            const output = document.getElementById("itinerary");
+            const status = document.getElementById("tripStatus");
+
+            if (!Number.isInteger(daysInput) || daysInput < 1 || daysInput > 30) {
+                status.textContent = "Enter a trip duration between 1 and 30 days.";
+                return;
+            }
+
+            if (!Number.isInteger(people) || people < 1 || people > 20) {
+                status.textContent = "Enter between 1 and 20 travellers.";
+                return;
+            }
+
+            if (budgetRaw !== "" && budgetRaw !== undefined && (!Number.isFinite(userBudget) || userBudget < 500)) {
+                status.textContent = "Enter a total budget of at least ₹500 or leave it blank.";
+                return;
+            }
+
+            const days = daysInput;
+            output.innerHTML = "";
+            status.textContent = "Checking weather, finding attractions, and arranging your daily route...";
+
+            let places = [];
+            let weatherData = null;
+
+            try {
+                const radius = days >= 5 ? 30000 : 20000;
+                const promises = [fetchDestinationWeather(destination, days)];
+                if (API_KEY) {
+                    promises.push(fetchPlaces(destination, radius));
+                }
+
+                const results = await Promise.allSettled(promises);
+                if (results[0].status === "fulfilled") {
+                    weatherData = results[0].value;
+                }
+                if (results[1]?.status === "fulfilled") {
+                    places = results[1].value;
+                }
+            } catch (_) { }
+
+            const unique = [];
+            const seen = new Set();
+
+            places.forEach(p => {
+                const key = p.name.toLowerCase().trim();
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    unique.push(p);
+                }
+            });
+
+            const maxStops = 4;
+            const totalStops = Math.min(unique.length, days * maxStops);
+            const ordered = arrangeByDistance(unique, destination).slice(0, totalStops);
+
+            const dailyGroups = Array.from({ length: days }, () => []);
+            if (ordered.length > 0) {
+                ordered.forEach((p, i) => {
+                    dailyGroups[Math.floor(i * days / ordered.length)].push(p);
+                });
+            }
+
+            const total = estimateDestinationTripCost(destination, days, people, style);
+            const hotel = total * .35;
+            const food = total * .25;
+            const transport = total * .20;
+            const activities = total * .20;
+
+            const money = n => new Intl.NumberFormat("en-IN", {
+                style: "currency", currency: "INR", maximumFractionDigits: 0
+            }).format(n);
+
+            const budgetComparisonHtml = (Number.isFinite(userBudget) && userBudget >= 500)
+                ? `<div class="budget-row"><span>Your Target Budget</span><strong>${money(userBudget)}</strong></div>
+                   <div class="budget-row"><span>Budget Difference</span><strong>${userBudget >= total ? money(userBudget - total) + " under budget" : money(total - userBudget) + " over budget"}</strong></div>`
+                : "";
+
+            let html = `
+  <div class="section-heading">
+   <small>YOUR PERSONAL ITINERARY</small>
+   <h2>${escapeHTML(destination.name)} · ${days} ${days === 1 ? "Day" : "Days"}</h2>
+   <p>★ ${destination.rating.toFixed(1)} rating · ${people} traveller(s) · ${escapeHTML(style)} travel style · ${ordered.length} attraction stop(s)</p>
+  </div>
+  ${renderWeatherSection(destination, days, weatherData)}
+ `;
+
+            const slotLabels = ["Morning", "Late Morning", "Afternoon", "Evening"];
+            dailyGroups.forEach((group, i) => {
+                const dayWeather = weatherData?.daily ? {
+                    cond: describeWeatherCode(weatherData.daily.weather_code?.[i]),
+                    hi: weatherData.daily.temperature_2m_max?.[i] !== undefined ? Math.round(weatherData.daily.temperature_2m_max[i]) + "°C" : null,
+                    lo: weatherData.daily.temperature_2m_min?.[i] !== undefined ? Math.round(weatherData.daily.temperature_2m_min[i]) + "°C" : null
+                } : null;
+
+                const weatherBadge = (dayWeather && dayWeather.hi && dayWeather.lo)
+                    ? ` · <small style="color:var(--teal);font-weight:700">${escapeHTML(dayWeather.cond)} (${escapeHTML(dayWeather.lo)}–${escapeHTML(dayWeather.hi)})</small>`
+                    : "";
+
+                html += `
+   <div class="day-card">
+    <h3>Day ${i + 1} – ${group.length ? "Explore and Discover" : "Relax and Enjoy"}${weatherBadge}</h3>
+    ${group.length ? `
+     <ol>
+      ${group.map((p, j) => `
+       <li>
+        <strong>${slotLabels[j] || "Stop " + (j + 1)}</strong><br>
+        ${escapeHTML(p.name)}
+        <br><small>${escapeHTML(formatKinds(p.kinds))} · ${distanceKm(destination, { lat: p.point.lat, lon: p.point.lon }).toFixed(1)} km from destination centre</small>
+       </li>`).join("")}
+     </ol>`:
+                        `<p>Enjoy a relaxed day, explore local highlights (${escapeHTML(destination.attractions)}), and try regional food (${escapeHTML(destination.foods)}).</p>`
+                    }
+   </div>`;
+            });
+
+            html += `
+  <div class="budget">
+   <h3>Estimated Trip Budget</h3>
+   <p>For ${people} traveller(s), ${days} day(s) (starting from ${money(destination.budget)}/day).</p>
+   <div class="budget-row"><span>Accommodation</span><strong>${money(hotel)}</strong></div>
+   <div class="budget-row"><span>Food and Dining</span><strong>${money(food)}</strong></div>
+   <div class="budget-row"><span>Local Transport</span><strong>${money(transport)}</strong></div>
+   <div class="budget-row"><span>Activities and Entry Fees</span><strong>${money(activities)}</strong></div>
+   ${budgetComparisonHtml}
+   <div class="budget-total">Total: ${money(total)}</div>
+   <p style="font-size:12px;margin-top:12px;color:#71818a">
+    These are illustrative planning estimates, not live hotel or ticket quotations.
+    International flights, intercity travel and visa fees are excluded.
+    Actual costs depend on travel dates and bookings.
+   </p>
+   <button class="secondary-btn" type="button" style="margin-top:18px" onclick="window.print()">Print My Trip</button>
+  </div>`;
+
+            output.innerHTML = html;
+
+            renderBudgetSuggestions();
+            renderSmartReminders();
+            status.textContent = "Your " + days + "-day itinerary is ready!";
+        }
+
+        // ==========================================
+        // CURRENCY CONVERTER
+        // ==========================================
+
+        const currencies = {
+            INR: "Indian Rupee", USD: "US Dollar", EUR: "Euro", GBP: "British Pound",
+            AED: "UAE Dirham", SGD: "Singapore Dollar", JPY: "Japanese Yen",
+            AUD: "Australian Dollar", CAD: "Canadian Dollar", CHF: "Swiss Franc",
+            THB: "Thai Baht", IDR: "Indonesian Rupiah"
+        };
+
+        let rates = null;
+
+        function setupCurrencies() {
+            const options = Object.entries(currencies).map(([code, name]) =>
+                `<option value="${code}">${escapeHTML(name)} (${code})</option>`).join("");
+
+            document.getElementById("fromCurrency").innerHTML = options;
+            document.getElementById("toCurrency").innerHTML = options;
+            document.getElementById("profileCurrency").innerHTML = options;
+
+            document.getElementById("fromCurrency").value = "INR";
+            document.getElementById("toCurrency").value = "USD";
+        }
+
+        async function loadRates() {
+            const status = document.getElementById("currencyStatus");
+            status.textContent = "Fetching latest exchange rates...";
+            try {
+                const res = await fetch("https://open.er-api.com/v6/latest/USD");
+                if (!res.ok) throw new Error("Exchange rate request failed (" + res.status + ")");
+                const data = await res.json();
+                if (!data || !data.rates) throw new Error("Invalid exchange rate payload");
+                rates = data.rates;
+                const updated = data.time_last_update_utc ? new Date(data.time_last_update_utc).toLocaleString() : "recently";
+                status.textContent = "Live rates updated: " + updated;
+                convertCurrency();
+            } catch (err) {
+                rates = {
+                    USD: 1, INR: 84.5, EUR: 0.92, GBP: 0.79, AED: 3.67, SGD: 1.34,
+                    JPY: 152.0, AUD: 1.53, CAD: 1.39, CHF: 0.88, THB: 34.2, IDR: 15850
+                };
+                status.textContent = "Using offline reference rates (live rate service unreachable).";
+                convertCurrency();
+            }
+        }
+
+        function convertCurrency() {
+            const amountInput = document.getElementById("amount");
+            const rawVal = amountInput.value.trim();
+            const amt = rawVal === "" ? NaN : Number(rawVal);
+            const from = document.getElementById("fromCurrency").value;
+            const to = document.getElementById("toCurrency").value;
+            const resultEl = document.getElementById("convertedAmount");
+            const detailsEl = document.getElementById("conversionDetails");
+
+            if (!rates || !rates[from] || !rates[to]) {
+                resultEl.textContent = "--";
+                detailsEl.textContent = "Exchange rate unavailable.";
+                return;
+            }
+
+            if (!Number.isFinite(amt) || amt < 0 || amt > 1e12) {
+                resultEl.textContent = "--";
+                detailsEl.textContent = "Enter a valid amount between 0 and 1,000,000,000,000.";
+                return;
+            }
+
+            const inUsd = amt / rates[from];
+            const converted = inUsd * rates[to];
+            const unitRate = rates[to] / rates[from];
+
+            resultEl.textContent = new Intl.NumberFormat(undefined, {
+                style: "currency", currency: to, maximumFractionDigits: 2
+            }).format(converted);
+
+            detailsEl.textContent = `${amt.toLocaleString()} ${from} = ${converted.toLocaleString(undefined, { maximumFractionDigits: 2 })} ${to} · 1 ${from} ≈ ${unitRate.toFixed(4)} ${to}`;
+            renderSmartReminders();
+        }
+
+        // ==========================================
+        // TRAVEL ESSENTIALS
+        // ==========================================
+
+        const defaultEssentials = [
+            { id: "e1", text: "Passport / Government ID & printed/digital copies", checked: false },
+            { id: "e2", text: "Flight, train, hotel & attraction confirmations", checked: false },
+            { id: "e3", text: "Travel insurance & emergency contact list", checked: false },
+            { id: "e4", text: "Power bank, charging cables & travel adapter", checked: false },
+            { id: "e5", text: "Daily medications, first-aid kit & hand sanitizer", checked: false },
+            { id: "e6", text: "Weather-appropriate clothing & comfortable walking shoes", checked: false }
+        ];
+
+        function getEssentials() {
+            const raw = localStorage.getItem("voyageEssentials");
+            if (!raw) {
+                localStorage.setItem("voyageEssentials", JSON.stringify(defaultEssentials));
+                return [...defaultEssentials];
+            }
+            try {
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : [...defaultEssentials];
+            } catch (_) {
+                return [...defaultEssentials];
+            }
+        }
+
+        function saveEssentials(items) {
+            localStorage.setItem("voyageEssentials", JSON.stringify(items));
+            renderEssentials();
+            updateSnapshot();
+        }
+
+        function renderEssentials() {
+            const items = getEssentials();
+            const list = document.getElementById("essentialsList");
+            if (!items.length) {
+                list.innerHTML = "<p style='font-size:13px;color:var(--muted)'>No checklist items yet. Add one above.</p>";
+                return;
+            }
+            list.innerHTML = items.map(item => `
+  <div class="checklist-item">
+   <label>
+    <input type="checkbox" ${item.checked ? "checked" : ""} onchange="toggleEssential('${escapeHTML(item.id)}')">
+    <span class="${item.checked ? "checked-text" : ""}">${escapeHTML(item.text)}</span>
+   </label>
+   <button class="danger-btn" type="button" onclick="deleteEssential('${escapeHTML(item.id)}')">Remove</button>
+  </div>`).join("");
+        }
+
+        function addEssentialItem() {
+            const input = document.getElementById("newEssentialInput");
+            const errEl = document.getElementById("essentialError");
+            const text = input.value.trim();
+            if (!text) {
+                errEl.textContent = "Please enter an item name before adding.";
+                return;
+            }
+            errEl.textContent = "";
+            const items = getEssentials();
+            items.push({ id: "e_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), text, checked: false });
+            input.value = "";
+            saveEssentials(items);
+        }
+
+        function toggleEssential(id) {
+            const items = getEssentials().map(i => i.id === id ? { ...i, checked: !i.checked } : i);
+            saveEssentials(items);
+        }
+
+        function deleteEssential(id) {
+            const items = getEssentials().filter(i => i.id !== id);
+            saveEssentials(items);
+        }
+
+        function renderSmartReminders() {
+            const destIdx = Number(document.getElementById("tripDestination")?.value || 0);
+            const dest = destinations[destIdx] || destinations[0];
+            const days = String(getSanitizedTripDays());
+            const fromCur = document.getElementById("fromCurrency")?.value || "INR";
+            const toCur = document.getElementById("toCurrency")?.value || "USD";
+
+            const reminders = [
+                `<strong>Destination Prep (${escapeHTML(dest.name)}):</strong> Check local opening hours and weather before your ${escapeHTML(days)}-day trip.`,
+                `<strong>Currency (${escapeHTML(fromCur)} → ${escapeHTML(toCur)}):</strong> Carry some local cash on arrival and notify your bank for foreign transactions.`,
+                `<strong>Offline Access:</strong> Save hotel addresses, transit stops, and emergency numbers offline before losing signal.`
+            ];
+
+            document.getElementById("smartReminders").innerHTML = reminders.map(r => `
+  <div class="checklist-item"><span style="font-size:13px;line-height:1.55">${r}</span></div>`).join("");
+        }
+
+        // ==========================================
+        // TRAVEL JOURNAL (SAFE FILE PICTURES)
+        // ==========================================
+
+        let pendingJournalPhotos = [];
+        const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/jpg", "image/png", "image/webp", "image/gif"];
+        const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+
+        function compressImageFile(file, maxDim = 900, quality = 0.78) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let { width, height } = img;
+                        if (width > maxDim || height > maxDim) {
+                            if (width >= height) {
+                                height = Math.round((height * maxDim) / width);
+                                width = maxDim;
+                            } else {
+                                width = Math.round((width * maxDim) / height);
+                                height = maxDim;
+                            }
+                        }
+                        const canvas = document.createElement("canvas");
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext("2d");
+                        ctx.drawImage(img, 0, 0, width, height);
+                        const dataUrl = canvas.toDataURL("image/jpeg", quality);
+                        if (!isSafeImageDataUrl(dataUrl)) {
+                            reject(new Error("Invalid generated image format"));
+                            return;
+                        }
+                        resolve(dataUrl);
+                    };
+                    img.onerror = reject;
+                    img.src = ev.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleJournalPhotoFiles(event) {
+            const files = Array.from(event.target.files || []).filter(f =>
+                ALLOWED_IMAGE_TYPES.includes(f.type.toLowerCase()) && f.size > 0 && f.size <= MAX_IMAGE_BYTES
+            );
+            if (!files.length) {
+                event.target.value = "";
+                return;
+            }
+
+            const slotsLeft = Math.max(0, 6 - pendingJournalPhotos.length);
+            const selected = files.slice(0, slotsLeft);
+
+            for (const file of selected) {
+                try {
+                    const dataUrl = await compressImageFile(file);
+                    pendingJournalPhotos.push(dataUrl);
+                } catch (_) { }
+            }
+            event.target.value = "";
+            renderJournalPhotoPreview();
+        }
+
+        function removePendingPhoto(index) {
+            pendingJournalPhotos.splice(index, 1);
+            renderJournalPhotoPreview();
+        }
+
+        function renderJournalPhotoPreview() {
+            const wrap = document.getElementById("journalPhotoPreview");
+            if (!wrap) return;
+            wrap.innerHTML = pendingJournalPhotos.filter(isSafeImageDataUrl).map((src, idx) => `
+  <div class="photo-thumb">
+   <img src="${escapeHTML(src)}" alt="Selected journal photo ${idx + 1}">
+   <button class="remove-thumb-btn" type="button" onclick="removePendingPhoto(${idx})" title="Remove photo">×</button>
+  </div>`).join("");
+        }
+
+        function getJournalEntries() {
+            try {
+                const parsed = JSON.parse(localStorage.getItem("voyageJournal") || "[]");
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function saveJournalEntries(entries) {
+            try {
+                localStorage.setItem("voyageJournal", JSON.stringify(entries));
+            } catch (_) {
+                alert("Storage limit reached for saved photos. Try deleting older entries or attaching fewer images.");
+                return;
+            }
+            renderJournal();
+            updateSnapshot();
+        }
+
+        document.getElementById("journalForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const title = document.getElementById("journalTitle").value.trim();
+            const destination = document.getElementById("journalDestination").value.trim();
+            const date = document.getElementById("journalDate").value;
+            const notes = document.getElementById("journalNotes").value.trim();
+            if (!title || !destination || !date || !notes) return;
+
+            const safePhotos = pendingJournalPhotos.filter(isSafeImageDataUrl);
+            const entries = getJournalEntries();
+            entries.unshift({
+                id: "j_" + Date.now(),
+                title,
+                destination,
+                date,
+                notes,
+                photos: safePhotos
+            });
+            saveJournalEntries(entries);
+            pendingJournalPhotos = [];
+            renderJournalPhotoPreview();
+            this.reset();
+            document.getElementById("journalDate").valueAsDate = new Date();
+        });
+
+        function deleteJournalEntry(id) {
+            const entries = getJournalEntries().filter(e => e.id !== id);
+            saveJournalEntries(entries);
+        }
+
+        function renderJournal() {
+            const entries = getJournalEntries();
+            const filter = (document.getElementById("journalFilter")?.value || "").toLowerCase().trim();
+            document.getElementById("journalCount").textContent = entries.length;
+
+            const filtered = filter
+                ? entries.filter(e =>
+                    e.title.toLowerCase().includes(filter) ||
+                    e.destination.toLowerCase().includes(filter) ||
+                    e.notes.toLowerCase().includes(filter)
+                )
+                : entries;
+
+            const list = document.getElementById("journalList");
+            if (!filtered.length) {
+                list.innerHTML = `<p class="hint" style="margin-top:10px">${filter ? "No journal entries match your filter." : "No journal entries yet. Write your first memory on the left!"}</p>`;
+                return;
+            }
+
+            list.innerHTML = filtered.map(e => {
+                const photos = Array.isArray(e.photos) ? e.photos.filter(isSafeImageDataUrl) : [];
+                const photoHtml = photos.length
+                    ? `<div class="journal-photo-grid">${photos.map((src, i) => `
+      <div class="photo-thumb">
+       <img src="${escapeHTML(src)}" alt="${escapeHTML(e.title)} photo ${i + 1}">
+      </div>`).join("")}</div>`
+                    : "";
+                return `
+   <div class="journal-entry">
+    <div class="journal-entry-head">
+     <strong>${escapeHTML(e.title)}</strong>
+     <button class="danger-btn" type="button" onclick="deleteJournalEntry('${escapeHTML(e.id)}')">Delete</button>
+    </div>
+    <small>${escapeHTML(e.destination)} · ${escapeHTML(e.date)}</small>
+    <p>${escapeHTML(e.notes)}</p>
+    ${photoHtml}
+   </div>`;
+            }).join("");
+        }
+
+        // ==========================================
+        // PROFILE & SNAPSHOT
+        // ==========================================
+
+        function getProfileData() {
+            const user = JSON.parse(localStorage.getItem("voyageUser") || "null");
+            const defaults = {
+                name: user?.name || "",
+                homeCity: "",
+                currency: "INR",
+                style: "standard",
+                emergencyContact: ""
+            };
+            try {
+                const parsed = JSON.parse(localStorage.getItem("voyageProfile") || "null");
+                return { ...defaults, ...(parsed || {}) };
+            } catch (_) {
+                return defaults;
+            }
+        }
+
+        function saveProfileData(profile) {
+            localStorage.setItem("voyageProfile", JSON.stringify(profile));
+            applyProfilePreferences(profile);
+            updateSnapshot();
+        }
+
+        function applyProfilePreferences(profile) {
+            if (profile.currency && currencies[profile.currency]) {
+                document.getElementById("fromCurrency").value = profile.currency;
+                document.getElementById("profileCurrency").value = profile.currency;
+                if (rates) convertCurrency();
+            }
+            if (profile.style) {
+                document.getElementById("travelStyle").value = profile.style;
+                document.getElementById("profileStyle").value = profile.style;
+            }
+            const badge = document.getElementById("personalEmergencyBadge");
+            badge.textContent = profile.emergencyContact
+                ? "Personal ICE: " + profile.emergencyContact
+                : "Personal ICE: Not set";
+            renderBudgetSuggestions();
+        }
+
+        function loadProfileForm() {
+            const user = JSON.parse(localStorage.getItem("voyageUser") || "null");
+            const profile = getProfileData();
+
+            document.getElementById("profileHeading").textContent = profile.name || user?.name || "Guest Traveller";
+            document.getElementById("profileStatusNote").textContent = user
+                ? `Signed in as ${user.email}. Demo preferences are stored in this browser.`
+                : "Browsing as guest. Demo preferences are stored locally in this browser.";
+
+            document.getElementById("profileName").value = profile.name || user?.name || "";
+            document.getElementById("profileHomeCity").value = profile.homeCity || "";
+            document.getElementById("profileCurrency").value = profile.currency || "INR";
+            document.getElementById("profileStyle").value = profile.style || "standard";
+            document.getElementById("profileEmergencyContact").value = profile.emergencyContact || "";
+
+            applyProfilePreferences(profile);
+            updateSnapshot();
+        }
+
+        document.getElementById("profileForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const errEl = document.getElementById("profileError");
+            const emergencyContact = document.getElementById("profileEmergencyContact").value.trim();
+
+            if (!isValidEmergencyContact(emergencyContact)) {
+                errEl.textContent = "Emergency contact should be 3–100 characters using letters, numbers, spaces, or phone symbols.";
+                return;
+            }
+            errEl.textContent = "";
+
+            const profile = {
+                name: document.getElementById("profileName").value.trim(),
+                homeCity: document.getElementById("profileHomeCity").value.trim(),
+                currency: document.getElementById("profileCurrency").value,
+                style: document.getElementById("profileStyle").value,
+                emergencyContact
+            };
+            saveProfileData(profile);
+            document.getElementById("profileHeading").textContent = profile.name || "Guest Traveller";
+            document.getElementById("profileStatusNote").textContent = "Profile saved!";
+        });
+
+        function updateSnapshot() {
+            const user = JSON.parse(localStorage.getItem("voyageUser") || "null");
+            const profile = getProfileData();
+            const essentials = getEssentials();
+            const packed = essentials.filter(i => i.checked).length;
+            const journal = getJournalEntries();
+            const wishlistCount = getWishlist().length;
+
+            document.getElementById("snapAccount").textContent = user ? `${user.name} (${user.email})` : "Guest";
+            document.getElementById("snapHome").textContent = profile.homeCity || "Not set";
+            document.getElementById("snapWishlist").textContent = String(wishlistCount);
+            document.getElementById("snapEssentials").textContent = `${packed} / ${essentials.length}`;
+            document.getElementById("snapJournal").textContent = String(journal.length);
+            document.getElementById("snapEmergency").textContent = profile.emergencyContact || "Not set";
+        }
+
+        // ==========================================
+        // INITIALIZATION
+        // ==========================================
+
+        updateWishlistCounts();
+        renderDestinations();
+        fillDestinations();
+        setupCurrencies();
+        updateUser();
+        loadProfileForm();
+        renderEssentials();
+        renderJournal();
+        renderSmartReminders();
+        renderBudgetSuggestions();
+        loadRates();
+        loadPlaces();
+        document.getElementById("journalDate").valueAsDate = new Date();
+        openPage("home");
+    </script>
+
+</body>
+
+</html>
